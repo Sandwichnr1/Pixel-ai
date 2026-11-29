@@ -1,0 +1,8 @@
+{
+  "name": "pixel-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "piXel AI chat with saved conversations, humanize writing, and video link playback",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
