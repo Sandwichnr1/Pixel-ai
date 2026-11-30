@@ -6,15 +6,16 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const PORT = process.env.PORT || 3000;
-const API_KEY = process.env.OPENAI_API_KEY;
-const MODEL = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+const API_KEY = process.env.GROQ_API_KEY;
+const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
+
 
 async function askAI(messages, systemPrompt) {
   if (!API_KEY) {
     return "piXel är redo! För att aktivera riktiga AI-svar behöver webbplatsens ägare lägga in en OpenAI API-nyckel som miljövariabeln OPENAI_API_KEY på servern.";
   }
 
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+  const response = await fetch("https://groq.com", {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${API_KEY}`,
